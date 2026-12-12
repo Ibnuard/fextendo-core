@@ -45,6 +45,9 @@ mesosphere-1.12.0.bin
 loader-hoc-1.12.0-auto-v1.2.0.kip
 loader-stock-1.11.2-auto-v1.3.0.kip
 loader-stock-1.12.0-auto-v1.3.0.kip
+mesosphere-1.12.2.bin
+loader-stock-1.12.2-auto-v1.4.0.kip
+loader-hoc-1.12.2-auto-v1.4.0.kip
 ```
 
 For bundle 1.1.0, the loader asset is
@@ -62,6 +65,8 @@ use `build_ams112.py`, `check_ams112.py`, then `import_ams112.py`; see
 [compatibility](COMPATIBILITY.md). That import retains the complete 1.11.2 bundle.
 For 1.9.5, use `build_ams195.py`, `check_ams195.py`, then `import_ams195.py`;
 the importer preserves all existing versions and adds both loader variants.
+For 1.12.2, use `build_ams1122.py`, `check_ams1122.py`, then `import_ams1122.py`;
+all published 1.9.5, 1.11.2, and 1.12.0 bundles stay immutable.
 
 Also distribute `FEXTendo-Patch.nro`, `FEXTendo-Patch-source.tar.gz`,
 `SHA256SUMS.txt`, `build-receipt.json`, `toolchain.txt`, and the README.

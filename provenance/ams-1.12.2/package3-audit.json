@@ -1,0 +1,10 @@
+{
+  "atmosphere": "1.12.2",
+  "revision": "4e3f3703",
+  "release": "https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.2",
+  "official_package3_sha256": "946bb5a85c35b1204dfeae230ad3415803e0848745bb41f8e0ccee4ff27a96f9",
+  "user_package3_sha256": "946bb5a85c35b1204dfeae230ad3415803e0848745bb41f8e0ccee4ff27a96f9",
+  "user_matches_official": true,
+  "bytes": 8388608,
+  "header_hex": "504b3331200000000000000000700a0007000000cccccccccccccccccccccccc4653533000008000cccccccc400000000f0000000000051700020c0103373f4e"
+}

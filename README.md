@@ -36,11 +36,10 @@ choosing the other loader replaces only the managed FEXTendo entry after verific
 | 1.9.5 / de9b0200 | 1.3.0 | 1.3.0 (HOC 2.5.1) | 20.5.0 |
 | 1.11.2 / 5388824b | 1.3.0 | 1.1.0 (HOC 2.5.1) | 22.5.0 |
 | 1.12.0 / 28d6a2e1 | 1.3.0 | 1.2.0 (HOC 2.5.1) | 23.0.0 |
-| 1.12.2 / 05fa6e60 | 1.3.0 | 1.3.0 (HOC 2.6.1) | 23.5.0 |
+| 1.12.2 / 4e3f3703 | 1.4.0 | 1.4.0 (HOC 2.6.1) | 23.5.0 |
 
 Both loader options support `fxtauto-v1` and `fxtmem-v1`. Only HOC bundles include
-**HOC official defaults** (HOC 2.5.1 for legacy versions; HOC 2.6.1 for Atmosphere 1.12.2). The 1.12.2 HOC pair retains that version's upstream kernel/loader changes and ports
-the reviewed HOC OC code onto it. This is a FEXTendo integration, not an official
+**HOC official defaults** (HOC 2.5.1 for 1.9.5/1.11.2/1.12.0; HOC 2.6.1 from branch `2.6.0` commit `d6463d0986` for Atmosphere 1.12.2). The 1.12.2 pair is built from upstream Atmosphere `4e3f37038d9e82dde7054897213ab32b2ecf651f`, with Standard/HOC patches and receipts in `provenance/ams-1.12.2/`. This is a FEXTendo integration, not an official
 HOC release or a claim of tested HOC compatibility with every firmware.
 
 The 1.9.5 pair is built from upstream `de9b02007bbfc62f2f9ee2abf4a96bc337f5f86a`,
@@ -168,7 +167,7 @@ python3 tools/release.py
 ```
 
 Generated NRO: `FEXTendo-Patch.nro`. Copy-ready distribution:
-`dist/FEXTendo-Patch-v1.3.0/`. Local distribution is a folder, not a ZIP.
+`dist/FEXTendo-Patch-v1.4.0/`. Local distribution is a folder, not a ZIP.
 `dist/release-assets/` contains the raw files used by GitHub Releases and the updater.
 The pipeline runs host tests, builds the NRO and uploads artifacts on each PR or
 push to `main`. A new app version on `main` publishes a stable `vX.Y.Z` release

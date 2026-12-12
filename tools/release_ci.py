@@ -161,7 +161,7 @@ def publish(directory):
         'Future app releases can be installed through **Check update > Update app**; exit and reopen afterward. '
         'Boot patch installation stays separate and still needs a Hekate reboot.\n\n'
         f'The bundled boot pairs target Atmosphere {supported}. **Standard / sys-clk** is the default for new installs, '
-        'with **HOC 2.5.1 official defaults** available as a separate choice. Standard does not install HOC or change sys-clk settings. '
+        'with **HOC official defaults** (HOC 2.5.1 for 1.9.5/1.11.2/1.12.0; HOC 2.6.1 for 1.12.2) available as a separate choice. Standard does not install HOC or change sys-clk settings. '
         'Existing HOC installations keep their selection until you choose another loader. Install, then reboot through '
         '**Hekate > More configs > FEXTendo Patch (emuMMC)**. Other Atmosphere '
         'versions require a matching bundle. Selection checks the running and SD Atmosphere version; a different source revision '

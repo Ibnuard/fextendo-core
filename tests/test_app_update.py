@@ -4,8 +4,8 @@ import json
 import struct
 from test_installer import Fixtures, snapshot, ROOT
 
-CURRENT='1.3.0'
-NEXT='1.4.0'
+CURRENT='1.4.0'
+NEXT='1.5.0'
 REL='switch/fextendo-patch/FEXTendo-Patch.nro'
 
 def nro(version=CURRENT, title='FEXTendo Patch'):
@@ -38,7 +38,7 @@ class AppUpdate(Fixtures):
     def test_nro_checks_identity_version_and_ranges(self):
         bad=[]
         d=nro(NEXT);d[16]=0;bad.append(d)
-        bad.extend([nro(NEXT,'Other App'),nro('1.3.0'),nro('1.2.0'),nro('1.4.1')])
+        bad.extend([nro(NEXT,'Other App'),nro('1.4.0'),nro('1.3.0'),nro('1.5.1')])
         d=nro(NEXT);struct.pack_into('<I',d,24,0xffffffff);bad.append(d)
         d=nro(NEXT);struct.pack_into('<QQ',d,0x1000+24,0xfffffffffffffff0,0x4000);bad.append(d)
         d=nro(NEXT);struct.pack_into('<I',d,0x2c,0xffffffff);bad.append(d)

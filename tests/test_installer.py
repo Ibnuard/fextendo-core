@@ -173,20 +173,40 @@ class Installer(Fixtures):
             self.assertTrue(self.status(env=env)['installed'])
         for name,digest in before.items():self.assertEqual(snapshot(self.sd)[name],digest)
     def test_variant_updates_merge_by_version_and_loader(self):
-        c=json.loads((ROMFS/'catalog.json').read_text());b=stock_bundle(c);b['version']='1.3.1';b['revision']='abcdef01'
+        original=json.loads((ROMFS/'catalog.json').read_text())
+        expected_pairs={(x['atmosphere'],x.get('loader_kind','hoc')) for x in original['bundles']}
+        c=json.loads(json.dumps(original));b=stock_bundle(c);b['version']='1.3.1';b['revision']='abcdef01'
         c['bundles']=[b];path=self.base/'update.json';path.write_text(json.dumps(c))
         merged=json.loads(self.run_driver('merge-catalog',path).stdout)
-        self.assertEqual(len(merged),6)
+        merged_pairs={(x['atmosphere'],x.get('loader_kind','hoc')) for x in merged}
+        self.assertEqual(merged_pairs,expected_pairs)
+        self.assertEqual(len(merged),len(expected_pairs))
         self.assertEqual(stock_bundle({'bundles':merged})['revision'],'abcdef01')
         b['version']='1.3.0';path.write_text(json.dumps(c))
         self.assertNotEqual(self.run_driver('merge-catalog',path,ok=False).returncode,0)
+    def test_1122_selects_its_own_kernel_and_both_loaders(self):
+        audit=json.loads((ROOT/'provenance/ams-1.12.2/package3-audit.json').read_text())
+        self.assertEqual(audit['revision'],'4e3f3703')
+        p=self.sd/'atmosphere/package3';p.write_bytes(bytes.fromhex(audit['header_hex']))
+        with p.open('r+b') as f:f.truncate(audit['bytes'])
+        before=snapshot(self.sd)
+        for kind in ['stock','hoc']:
+            env={'FXP_RUNNING_AMS':'1.12.2','FXP_RUNNING_HOS':'23.5.0','FXP_LOADER':kind}
+            status=self.status(env=env)
+            self.assertTrue(status['ready']);self.assertTrue(status['revision_matches'])
+            self.assertEqual(status['kernel'],'mesosphere-1.12.2.bin')
+            self.assertEqual(status['loader'],f'loader-{kind}-1.12.2-auto-v1.4.0.kip')
+            self.run_driver('install',env=env)
+            reopened=self.status(env={'FXP_RUNNING_AMS':'1.12.2','FXP_RUNNING_HOS':'23.5.0'})
+            self.assertTrue(reopened['installed']);self.assertEqual(reopened['loader_kind'],kind)
+        for name,digest in before.items():self.assertEqual(snapshot(self.sd)[name],digest)
     def test_firmware_display_is_not_an_atmosphere_version_gate(self):
         # Selection test only: hardware compatibility must be validated separately.
-        for version,rev in [('1.9.5',0xde9b0200),('1.11.2',0x5388824b),('1.12.0',0x28d6a2e1)]:
+        for version,rev in [('1.9.5',0xde9b0200),('1.11.2',0x5388824b),('1.12.0',0x28d6a2e1),('1.12.2',0x4e3f3703)]:
             p=self.sd/'atmosphere/package3';data=bytearray(p.read_bytes())
             data[57:60]=bytes(reversed(list(map(int,version.split('.')))))
             struct.pack_into('<I',data,60,rev);p.write_bytes(data)
-            for hos in ['17.0.0','18.0.0','19.0.1','20.0.0','21.0.0','22.5.0','23.0.0']:
+            for hos in ['17.0.0','18.0.0','19.0.1','20.0.0','21.0.0','22.5.0','23.0.0','23.5.0']:
                 s=self.status(env={'FXP_RUNNING_AMS':version,'FXP_RUNNING_HOS':hos})
                 self.assertTrue(s['ready']);self.assertEqual(s['hos'],hos)
     def test_1112_bundle_and_files_remain_immutable(self):

@@ -54,7 +54,7 @@ def metadata():
             require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', asset['asset']), 'Unsafe asset name.')
             path = ROOT/'romfs/boot'/asset['asset']
             require(path.stat().st_size == asset['bytes'] and sha(path) == asset['sha256'], 'Boot payload differs from catalog: '+asset['asset'])
-    require(identities=={(ams,kind) for ams in ('1.9.5','1.11.2','1.12.0') for kind in ('stock','hoc')}, 'Both Standard and HOC bundles must be packaged.')
+    require(identities=={(ams,kind) for ams in ('1.9.5','1.11.2','1.12.0','1.12.2') for kind in ('stock','hoc')}, 'Both Standard and HOC bundles must be packaged.')
     return {'version': version, 'tag': 'v'+version}
 
 
@@ -161,7 +161,7 @@ def publish(directory):
         'Future app releases can be installed through **Check update > Update app**; exit and reopen afterward. '
         'Boot patch installation stays separate and still needs a Hekate reboot.\n\n'
         f'The bundled boot pairs target Atmosphere {supported}. **Standard / sys-clk** is the default for new installs, '
-        'with **HOC 2.5.1 official defaults** available as a separate choice. Standard does not install HOC or change sys-clk settings. '
+        'with **HOC official defaults** (HOC 2.5.1 for 1.9.5/1.11.2/1.12.0; HOC 2.6.1 for 1.12.2) available as a separate choice. Standard does not install HOC or change sys-clk settings. '
         'Existing HOC installations keep their selection until you choose another loader. Install, then reboot through '
         '**Hekate > More configs > FEXTendo Patch (emuMMC)**. Other Atmosphere '
         'versions require a matching bundle. Selection checks the running and SD Atmosphere version; a different source revision '

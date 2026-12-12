@@ -1,0 +1,13 @@
+{
+  "revision": "4e3f37038d9e82dde7054897213ab32b2ecf651f",
+  "builder_sha256": "6e8430c467a269099cdd478dc8c01f75509c1326161803609ff6d7ba84f9d1e0",
+  "patch_sha256": "99c4f897427916abeb1c583469166cc89d57c954035a2e4112e67bc3ac3b228f",
+  "files": {
+    "libraries/libmesosphere/source/kern_k_page_table_base.cpp": "bef9ef4dfe02211c43da16ed6bb9f45ad26aca20371178b6cc243d633f858033",
+    "libraries/libmesosphere/source/svc/kern_svc_process.cpp": "e9a13c88b6fe252416e60048339ea5e67f2871de21d15f4d11c814f8634a5676",
+    "libraries/libvapours/include/vapours/svc/svc_fextendo_memory.hpp": "0fdc74d9edb1d6878d3693e311aa8f427f715f3d7eafe1658788df76d1e161ba",
+    "libraries/libvapours/include/vapours/svc/svc_types_common.hpp": "6d18e838bc12f808fb7d11a48a08eab423845a2c9949c614f20219a433df5d33",
+    "stratosphere/loader/source/ldr_fextendo_memory.inc": "32f174ce7fa4c0b8d7e9103a6ec5de8eab14096fccc1f53ef195918a6c79382b",
+    "stratosphere/loader/source/ldr_process_creation.cpp": "c48a36174d5409f185b694bea91f385cccfa8b892d25ca1cacf70094028e5fc9"
+  }
+}
